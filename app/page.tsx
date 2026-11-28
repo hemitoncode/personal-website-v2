@@ -28,7 +28,6 @@ function LinkList({ items }: { items: SiteLink[] }) {
       {items.map((item) => (
         <li key={item.href + item.title}>
           <a href={item.href}>{item.title}</a>
-          {item.note ? <span className="link-note">{item.note}</span> : null}
         </li>
       ))}
     </ul>

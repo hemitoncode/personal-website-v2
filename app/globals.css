@@ -134,17 +134,6 @@ a:hover {
   text-decoration: underline;
 }
 
-.link-note {
-  margin-left: 0.45rem;
-  font-size: 15px;
-  font-style: italic;
-  color: var(--text-muted);
-}
-
-.link-note::before {
-  content: "· ";
-}
-
 @media (max-width: 860px) {
   .sheet {
     padding: 1.75rem 1.25rem 4rem;

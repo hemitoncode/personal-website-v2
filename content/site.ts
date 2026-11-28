@@ -5,7 +5,6 @@ export type InlinePart =
 export type SiteLink = {
   title: string;
   href: string;
-  note?: string;
 };
 
 export const siteName = "Hemit Patel";
@@ -51,27 +50,22 @@ export const essays: SiteLink[] = [
     title:
       "How the Entry-Level Worker Survives in an AI-enabled Economy: The Apprenticeship Model",
     href: "https://x.com/hemitoncode/status/2126701234279084514",
-    note: "2026",
   },
   {
     title: "Profit vs. Cost Centres: How AI Reshapes the Economics of Work",
     href: "https://x.com/i/article/2125220660267900928",
-    note: "2026",
   },
   {
     title: "Self-Attention Multiplied: Multi-Head Attention",
     href: "https://x.com/hemitoncode/status/2126062044814131645",
-    note: "2026",
   },
   {
     title: "Code is Cheap, Correctness is Expensive",
     href: "https://x.com/hemitoncode/status/2126061521897938985",
-    note: "2026",
   },
   {
     title: "The Cost of the Speed From AI",
     href: "https://x.com/hemitoncode/status/2126060940420387184",
-    note: "2026",
   },
 ];
 
@@ -79,28 +73,23 @@ export const notes: SiteLink[] = [
   {
     title: "We call them replaced.",
     href: "https://x.com/hemitoncode/status/2125785224441405935",
-    note: "X",
   },
   {
     title:
       "The only way to convince programmers to stop working is to relate it to CS theory.",
     href: "https://x.com/hemitoncode/status/2125782317071523999",
-    note: "X",
   },
   {
     title: "Our healthcare system needs reform. Immediately.",
     href: "https://x.com/hemitoncode/status/2125761558722863157",
-    note: "X",
   },
   {
     title: "Opus 5.5 Anthropic models are way more ascended.",
     href: "https://x.com/hemitoncode/status/2125750358366728439",
-    note: "X",
   },
   {
     title: "I got my job from a LinkedIn cold DM. Ask for what you want.",
     href: "https://x.com/hemitoncode/status/2125750196352999553",
-    note: "X",
   },
 ];
 
