@@ -48,6 +48,12 @@ export const bioParagraphs: InlinePart[][] = [
 
 export const essays: SiteLink[] = [
   {
+    title:
+      "How the Entry-Level Worker Survives in an AI-enabled Economy: The Apprenticeship Model",
+    href: "https://x.com/hemitoncode/status/2126701234279084514",
+    note: "2026",
+  },
+  {
     title: "Profit vs. Cost Centres: How AI Reshapes the Economics of Work",
     href: "https://x.com/i/article/2125220660267900928",
     note: "2026",
