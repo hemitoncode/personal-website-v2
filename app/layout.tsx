@@ -1,22 +1,19 @@
 import type { Metadata } from "next";
-import { Newsreader } from "next/font/google";
 import "./globals.css";
-
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  variable: "--font-newsreader",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Hemit Patel",
   description:
-    "Hemit Patel is a Toronto-based engineer and AI consultant working at the intersection of artificial intelligence, automation, and software engineering.",
+    "Hemit Patel is an engineer in Toronto. He writes about AI and work, and built DailySAT and Talem.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html lang="en" className={newsreader.variable} data-color-mode="light">
+    <html lang="en">
       <body>{children}</body>
     </html>
   );

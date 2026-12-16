@@ -1,76 +1,72 @@
-import Link from "next/link";
-import {
-  bioParagraphs,
-  elsewhere,
-  essays,
-  notes,
-  siteName,
-  type InlinePart,
-  type SiteLink,
-} from "@/content/site";
+import { CnTower } from "@/components/cn-tower";
 
-function renderBioParts(parts: InlinePart[]) {
-  return parts.map((part, index) => {
-    if (part.kind === "link") {
-      return (
-        <a key={index} href={part.href}>
-          {part.value}
-        </a>
-      );
-    }
-    return <span key={index}>{part.value}</span>;
-  });
-}
-
-function LinkList({ items }: { items: SiteLink[] }) {
-  return (
-    <ul className="link-list">
-      {items.map((item) => (
-        <li key={item.href + item.title}>
-          <a href={item.href}>{item.title}</a>
-        </li>
-      ))}
-    </ul>
-  );
-}
+const writings = [
+  {
+    title:
+      "How the Entry-Level Worker Survives in an AI-enabled Economy: The Apprenticeship Model",
+    href: "https://x.com/hemitoncode/status/2126701234279084514",
+  },
+  {
+    title: "Profit vs. Cost Centres: How AI Reshapes the Economics of Work",
+    href: "https://x.com/i/article/2125220660267900928",
+  },
+  {
+    title: "Self-Attention Multiplied: Multi-Head Attention",
+    href: "https://x.com/hemitoncode/status/2126062044814131645",
+  },
+  {
+    title: "Code is Cheap, Correctness is Expensive",
+    href: "https://x.com/hemitoncode/status/2126061521897938985",
+  },
+  {
+    title: "The Cost of the Speed From AI",
+    href: "https://x.com/hemitoncode/status/2126060940420387184",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="sheet">
-      <main className="page">
-        <header className="page-header">
-          <h1 className="site-title">
-            <Link href="/">{siteName}</Link>
-          </h1>
-        </header>
+    <>
+      <CnTower />
+      <div className="veil" aria-hidden="true" />
+      <main>
+        <h1>Hemit Patel</h1>
+        <p>
+          Engineering at Ascendance Foundry in Toronto. Previously software
+          engineering at Miniswap (YC F25), and growth at Magic Hour (YC W24).
+        </p>
+        <p>I write about AI and the work around it, and I build software for students.</p>
 
-        <div className="bio">
-          {bioParagraphs.map((paragraph, index) => (
-            <p key={index}>{renderBioParts(paragraph)}</p>
+        <h2>Writing</h2>
+        <ul className="writing">
+          {writings.map((piece) => (
+            <li key={piece.href}>
+              <a href={piece.href}>{piece.title}</a>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        <section className="section" id="essays" aria-labelledby="essays-heading">
-          <h2 id="essays-heading" className="section-title">
-            Essays
-          </h2>
-          <LinkList items={essays} />
-        </section>
+        <h2>Projects</h2>
+        <p>
+          <a href="https://dailysat.tech">DailySAT</a> is a free SAT prep app with a
+          question bank, an AI study plan from your target score, and streaks and
+          coins that keep people practicing. It passed 100,000 lifetime visitors.
+        </p>
+        <p>
+          <a href="https://talem.org">Talem</a> is a directory of high-school
+          competitions, research programs, clubs, and internships. I built the
+          chatbot that answers questions about college programs, and the tools that
+          keep its knowledge base current. It passed 200,000 lifetime visitors.
+        </p>
 
-        <section className="section" id="notes" aria-labelledby="notes-heading">
-          <h2 id="notes-heading" className="section-title">
-            Notes
-          </h2>
-          <LinkList items={notes} />
-        </section>
-
-        <section className="section" id="elsewhere" aria-labelledby="elsewhere-heading">
-          <h2 id="elsewhere-heading" className="section-title">
-            Elsewhere
-          </h2>
-          <LinkList items={elsewhere} />
-        </section>
+        <h2>Contact</h2>
+        <p>
+          Email me at <a href="mailto:hemit.patel.ca@gmail.com">hemit.patel.ca@gmail.com</a>.
+          I&apos;m also on <a href="https://github.com/hemitoncode">GitHub</a>,{" "}
+          <a href="https://www.linkedin.com/in/hemitvpatel/">LinkedIn</a>, and{" "}
+          <a href="https://x.com/hemitoncode">X</a>.
+        </p>
       </main>
-    </div>
+    </>
   );
 }
