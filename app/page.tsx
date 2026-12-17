@@ -29,42 +29,51 @@ export default function Home() {
     <>
       <CnTower />
       <div className="veil" aria-hidden="true" />
+      <div className="spine" aria-hidden="true" />
       <main>
+        <p className="kicker">Toronto</p>
         <h1>Hemit Patel</h1>
         <p>
-          Engineering at Ascendance Foundry in Toronto. Previously software
-          engineering at Miniswap (YC F25), and growth at Magic Hour (YC W24).
+          Engineering at Ascendance Foundry. Previously software engineering at
+          Miniswap (YC F25), and growth at Magic Hour (YC W24).
         </p>
-        <p>I write about AI and the work around it, and I build software for students.</p>
+        <p>
+          I write about AI and the work around it, and I build software for
+          students.
+        </p>
 
         <h2>Writing</h2>
-        <ul className="writing">
-          {writings.map((piece) => (
+        <ol className="writing">
+          {writings.map((piece, index) => (
             <li key={piece.href}>
-              <a href={piece.href}>{piece.title}</a>
+              <a href={piece.href}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                {piece.title}
+              </a>
             </li>
           ))}
-        </ul>
+        </ol>
 
         <h2>Projects</h2>
         <p>
           <a href="https://dailysat.tech">DailySAT</a> is a free SAT prep app with a
           question bank, an AI study plan from your target score, and streaks and
-          coins that keep people practicing. It passed 100,000 lifetime visitors.
+          coins that keep people practicing.
+          <span className="stat">100,000 visitors</span>
         </p>
         <p>
           <a href="https://talem.org">Talem</a> is a directory of high-school
           competitions, research programs, clubs, and internships. I built the
           chatbot that answers questions about college programs, and the tools that
-          keep its knowledge base current. It passed 200,000 lifetime visitors.
+          keep its knowledge base current.
+          <span className="stat">200,000 visitors</span>
         </p>
 
         <h2>Contact</h2>
-        <p>
-          Email me at <a href="mailto:hemit.patel.ca@gmail.com">hemit.patel.ca@gmail.com</a>.
-          I&apos;m also on <a href="https://github.com/hemitoncode">GitHub</a>,{" "}
-          <a href="https://www.linkedin.com/in/hemitvpatel/">LinkedIn</a>, and{" "}
-          <a href="https://x.com/hemitoncode">X</a>.
+        <p className="contact">
+          <a href="https://github.com/hemitoncode">GitHub</a>
+          <a href="https://www.linkedin.com/in/hemitvpatel/">LinkedIn</a>
+          <a href="https://x.com/hemitoncode">X</a>
         </p>
       </main>
     </>

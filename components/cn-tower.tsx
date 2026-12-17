@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const BG = "#f3f1eb";
+const BG = "#f4efe4";
 const CONCRETE = "#c8c2b6";
 const CONCRETE_DARK = "#6e685f";
 const CONCRETE_RIB = "#8f897e";
@@ -12,9 +12,10 @@ const FLAG = "#d80621";
 const STEEL = "#9a958c";
 const WATER = "#b8b3a6";
 const SKY = "#c8c5bc";
-const ROAD = "#c2bdb2";
-const LANE = "#9a958c";
-const GLASS = "#7f9098";
+const ROAD = "#4e4943";
+const ROAD_EDGE = "#2a2622";
+const LANE = "#f3ecdf";
+const GLASS = "#1c2428";
 
 const NEAR = 0.85;
 
@@ -58,12 +59,12 @@ class Waterfront {
   private r1 = -1;
   private frameId = 1;
   private marking = false;
-  private readonly cars = Array.from({ length: 48 }, (_, i) => ({
-      lane: [0.08, 0.24, 0.4, 0.56, 0.72, 0.88][i % 6],
-    start: (Math.floor(i / 6) * 17 + (i % 6) * 3.4) % 128,
-    speed: 8.5 + (i % 5) * 0.55,
-    color: ["#2c3134", "#4c5156", "#1c2124", "#5a4038", "#3d4246", "#8d392c", "#5e6568"][i % 7],
-    streetcar: i % 11 === 0,
+  private readonly cars = Array.from({ length: 14 }, (_, i) => ({
+    lane: [0.16, 0.38, 0.62, 0.84][i % 4],
+    start: (Math.floor(i / 4) * 9.5 + (i % 4) * 2.1) % 48,
+    speed: 5.5 + (i % 4) * 0.65,
+    color: ["#f6f1e6", "#e4b23c", "#d5e4ea", "#e7e2d6", "#8fd0c2", "#f2c14e"][i % 6],
+    streetcar: i % 7 === 0,
   }));
 
   constructor(canvas: HTMLCanvasElement) {
@@ -177,7 +178,7 @@ class Waterfront {
     if (sy > this.r1) this.r1 = sy;
   }
 
-  private line(a: Vec3, b: Vec3, ch: string, color: string) {
+  private line(a: Vec3, b: Vec3, ch: string, color: string, bias = 1) {
     const seg = this.clip(a, b);
     if (!seg) return;
     const A = this.project(...seg[0]);
@@ -188,8 +189,14 @@ class Waterfront {
     );
     for (let i = 0; i <= steps; i++) {
       const t = steps === 0 ? 0 : i / steps;
-      const iz = (1 - t) / A[2] + t / B[2];
-      this.plot(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, 1 / iz, ch, color);
+      const iz = (1 - t) / A[2] + t * (1 / B[2] - 1 / A[2]);
+      this.plot(
+        A[0] + (B[0] - A[0]) * t,
+        A[1] + (B[1] - A[1]) * t,
+        (1 / iz) * bias,
+        ch,
+        color,
+      );
     }
   }
 
@@ -235,6 +242,8 @@ class Waterfront {
     const X = x + w;
     const Y = y + h;
     const Z = z + d;
+    const sideCh = ch === "█" ? "█" : ":";
+    const topCh = ch === "█" ? "█" : "=";
     this.face(
       [
         [x, y, z],
@@ -252,7 +261,7 @@ class Waterfront {
         [x, Y, Z],
         [x, y, Z],
       ],
-      ":",
+      sideCh,
       side,
     );
     this.face(
@@ -262,7 +271,7 @@ class Waterfront {
         [X, Y, Z],
         [X, y, Z],
       ],
-      ":",
+      sideCh,
       side,
     );
     this.face(
@@ -272,7 +281,7 @@ class Waterfront {
         [X, Y, Z],
         [x, Y, Z],
       ],
-      "=",
+      topCh,
       color,
     );
     this.face(
@@ -394,32 +403,60 @@ class Waterfront {
   }
 
   private roadEdges() {
-    const right = this.towerX - this.podR * 2.7;
-    const left = right - 10.5;
-    return { left, right, far: this.towerZ + 16 };
+    const right = this.towerX - this.podR * 2.4;
+    const left = right - 13;
+    return { left, right, near: 1.15, far: this.towerZ + 18 };
   }
 
   private drawRoad() {
-    const { left, right, far } = this.roadEdges();
-    for (let z = 1.35; z < far; z += 2) {
-      this.face(
-        [
-          [left, 0.02, z],
-          [right, 0.02, z],
-          [right, 0.02, z + 2],
-          [left, 0.02, z + 2],
-        ],
-        z % 6 < 3 ? "." : ":",
-        ROAD,
-      );
-    }
-    this.line([left, 0.06, 1.35], [left, 0.06, far], "=", "#a99a85");
-    this.line([right, 0.06, 1.35], [right, 0.06, far], "=", "#a99a85");
+    const { left, right, near, far } = this.roadEdges();
+    this.face(
+      [
+        [left, 0.02, near],
+        [right, 0.02, near],
+        [right, 0.02, far],
+        [left, 0.02, far],
+      ],
+      "█",
+      ROAD,
+    );
+    const edge = 0.16;
+    this.face(
+      [
+        [left, 0.1, near],
+        [left + edge, 0.1, near],
+        [left + edge, 0.1, far],
+        [left, 0.1, far],
+      ],
+      "█",
+      ROAD_EDGE,
+    );
+    this.face(
+      [
+        [right - edge, 0.1, near],
+        [right, 0.1, near],
+        [right, 0.1, far],
+        [right - edge, 0.1, far],
+      ],
+      "█",
+      ROAD_EDGE,
+    );
     const span = right - left;
-    for (const t of [0.2, 0.36, 0.5, 0.64, 0.8]) {
+    const stripe = span * 0.018;
+    for (const t of [0.34, 0.67]) {
       const x = left + span * t;
-      for (let z = 2; z < far; z += 7.2) {
-        this.line([x, 0.07, z], [x, 0.07, Math.min(far, z + 2.8)], "=", LANE);
+      for (let z = near + 0.7; z < far - 0.5; z += 3.4) {
+        const z1 = Math.min(far, z + 1.7);
+        this.face(
+          [
+            [x - stripe, 0.12, z],
+            [x + stripe, 0.12, z],
+            [x + stripe, 0.12, z1],
+            [x - stripe, 0.12, z1],
+          ],
+          "█",
+          LANE,
+        );
       }
     }
   }
@@ -528,50 +565,65 @@ class Waterfront {
   }
 
   private drawTraffic() {
+    const { left, right, near, far } = this.roadEdges();
+    const span = Math.max(far - near - 1.2, 4);
+    const towerScreen = this.ox + (this.focal * this.towerX) / this.towerZ;
     for (const car of this.cars) {
-      const dir = car.lane < 0.45 ? -1 : 1;
-      const { left, right, far } = this.roadEdges();
-      const span = Math.max(far - 2.4, 4);
-      const z = ((car.start + dir * this.elapsed * car.speed) % span + span) % span + 2.4;
-      if (z < NEAR || z > far - 0.3) continue;
-      const length = car.streetcar ? 4.4 : 2.6;
-      const height = car.streetcar ? 0.72 : 0.46;
-      const width = car.streetcar ? 0.95 : 1.05;
+      const dir = car.lane < 0.5 ? -1 : 1;
+      const z = ((car.start + dir * this.elapsed * car.speed) % span + span) % span + near + 0.35;
+      if (z < NEAR || z > far - 0.8) continue;
+      const length = car.streetcar ? 5.4 : 3.1;
+      const height = car.streetcar ? 0.92 : 0.58;
+      const width = car.streetcar ? 1.15 : 1.28;
+      const screenW = (this.focal * width) / z;
+      if (screenW < 5 || screenW > 120) continue;
       const color = car.streetcar ? CORAL : car.color;
       const x = left + (right - left) * car.lane - width / 2;
-      if ((this.focal * width) / z > 14) continue;
-      const towerScreen = this.ox + (this.focal * this.towerX) / this.towerZ;
-      if (this.ox + (this.focal * (x + width)) / z > towerScreen - 4) continue;
-      this.box(x, 0.16, z, width, height, length, "#", color, "#3e4346");
+      if (x < left + 0.2 || x + width > right - 0.2) continue;
+      if (this.ox + (this.focal * (x + width)) / z > towerScreen - 8) continue;
+      this.box(x, 0.14, z, width, height * 0.62, length, "█", color, "#241f1c");
+      const cabinZ = z + length * (car.streetcar ? 0.18 : 0.36);
+      const cabinL = length * (car.streetcar ? 0.58 : 0.38);
       this.box(
-        x + 0.18,
-        0.16 + height,
-        z + length * (car.streetcar ? 0.18 : 0.32),
-        width - 0.36,
-        car.streetcar ? 0.42 : 0.38,
-        length * (car.streetcar ? 0.62 : 0.38),
-        "%",
+        x + width * 0.14,
+        0.14 + height * 0.56,
+        cabinZ,
+        width * 0.72,
+        height * 0.42,
+        cabinL,
+        "█",
         GLASS,
-        "#68808a",
+        "#101416",
       );
     }
   }
 
   private drawFlag() {
     const leaf = [
-      "     #     ",
-      "    ###    ",
-      "   #####   ",
-      "  ## # ##  ",
-      " ######### ",
-      "#### # ####",
-      " ###   ### ",
-      "  ## # ##  ",
-      "   ## ##   ",
-      "    # #    ",
-      "     #     ",
+      "                                             ",
+      "                                             ",
+      "                      #                      ",
+      "                     ###                     ",
+      "                 #  #####  #                 ",
+      "                 ###########                 ",
+      "                 ###########                 ",
+      "             ##  ###########  ##             ",
+      "        ######### ######### #########        ",
+      "         ###########################         ",
+      "         ###########################         ",
+      "        #############################        ",
+      "          #########################          ",
+      "            #####################            ",
+      "              #################              ",
+      "               ###############               ",
+      "               #      #      #               ",
+      "                      #                      ",
+      "                      #                      ",
+      "                      #                      ",
+      "                                             ",
+      "                                             ",
     ];
-    const bar = 5;
+    const bar = 8;
     const leafW = leaf[0].length;
     const width = bar + leafW + bar;
     const px = this.towerX + this.podR * 1.45;
@@ -585,7 +637,7 @@ class Waterfront {
     for (let row = 0; row < leaf.length; row++) {
       for (let col = 0; col < width; col++) {
         const fly = col / (width - 1);
-        const wave = Math.sin(this.elapsed * 2.2 + fly * 3.4) * fly * 0.85;
+        const wave = Math.sin(this.elapsed * 2.2 + fly * 3.4) * fly * 0.45;
         const leafX = col - bar;
         const red =
           col < bar ||
@@ -640,7 +692,8 @@ class Waterfront {
           n++;
         }
         ctx.fillStyle = color;
-        ctx.fillText(text, x * this.cw, y);
+        if (ch === "█") ctx.fillRect(x * this.cw, y, n * this.cw, this.ch);
+        else ctx.fillText(text, x * this.cw, y);
         x += n;
       }
     }
@@ -673,10 +726,12 @@ class Waterfront {
           n++;
         }
         const px = x * this.cw;
-        ctx.fillStyle = BG;
+        ctx.fillStyle = ch === "█" ? color : BG;
         ctx.fillRect(px, y, n * this.cw, this.ch);
-        ctx.fillStyle = color;
-        ctx.fillText(text, px, y);
+        if (ch !== "█") {
+          ctx.fillStyle = color;
+          ctx.fillText(text, px, y);
+        }
         x += n;
       }
     }
@@ -740,7 +795,7 @@ export function CnTower() {
           }
         }}
       >
-        {paused ? "PLAY" : "PAUSE"}
+        {paused ? "Play" : "Pause"}
       </button>
     </>
   );
